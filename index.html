@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priority Tasks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="device">
+    <header class="titlebar">
+      <div class="lights">
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+      </div>
+      <h1>Priority Tasks</h1>
+      <span class="badge" id="count">0</span>
+    </header>
+
+    <section class="panel">
+      <form id="task-form" class="composer" autocomplete="off">
+        <input id="task-input" class="field" type="text" placeholder="What needs doing?" maxlength="80" required />
+        <div class="row">
+          <div class="segmented" role="radiogroup" aria-label="Priority">
+            <label><input type="radio" name="priority" value="1" /><span class="seg urgent">Urgent</span></label>
+            <label><input type="radio" name="priority" value="2" /><span class="seg high">High</span></label>
+            <label><input type="radio" name="priority" value="3" checked /><span class="seg medium">Medium</span></label>
+            <label><input type="radio" name="priority" value="4" /><span class="seg low">Low</span></label>
+          </div>
+          <button type="submit" class="btn btn-blue">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel next-panel">
+      <div class="next-label">Up next</div>
+      <div id="next-task" class="next-task empty">Nothing in the queue</div>
+      <button id="complete-next" class="btn btn-green" disabled>Complete Next</button>
+    </section>
+
+    <section class="panel list-panel">
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">Your queue is clear. Enjoy the calm.</p>
+    </section>
+
+    <footer class="foot">
+      <span id="done-count">0 completed</span>
+      <button id="clear-all" class="btn btn-ghost">Clear All</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
